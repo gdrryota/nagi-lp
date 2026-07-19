@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凪 NAGI | 何もしない、を贅沢に。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #17140f;
+    --bg-alt: #211d16;
+    --bg-light: #f5f1e8;
+    --text: #f5f1e8;
+    --text-light: #a89b82;
+    --accent: #b8935a;
+    --accent-soft: rgba(184,147,90,0.16);
+    --on-light: #17140f;
+    --on-light-soft: #6b6355;
+    --maxw: 1160px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.95;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { max-width: 100%; display: block; }
+  ul { list-style: none; }
+
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 80px; position: relative; }
+  section { padding: 140px 0; position: relative; overflow: hidden; }
+
+  h1, h2, h3 { font-family: "Zen Old Mincho", serif; font-weight: 700; text-wrap: balance; }
+
+  .on-light { background: var(--bg-light); color: var(--on-light); }
+  .on-light .text-light-c { color: var(--on-light-soft); }
+
+  .en-label {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.35em;
+    color: var(--accent); margin-bottom: 22px; display: block;
+  }
+
+  .section-head { max-width: 560px; margin: 0 auto 70px; text-align: center; }
+  .section-head h2 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.6; margin-bottom: 18px; }
+  .section-head p { color: var(--text-light); font-size: 15.5px; }
+  .on-light .section-head p { color: var(--on-light-soft); }
+
+  .title-line { width: 40px; height: 1px; background: var(--accent); margin: 0 auto 24px; }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 17px 38px; border: 1px solid var(--accent);
+    font-weight: 500; font-size: 14px; letter-spacing: 0.1em;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    white-space: nowrap; color: var(--text);
+  }
+  .btn svg { width: 15px; height: 15px; }
+  .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .btn-primary:hover { transform: translateY(-2px); background: #c9a670; }
+  .btn-outline:hover { background: var(--accent); color: var(--bg); transform: translateY(-2px); }
+  .on-light .btn { color: var(--on-light); border-color: var(--accent); }
+  .on-light .btn-primary { color: var(--bg-light); }
+  .cta-group { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+
+  /* ===== Decorative: minimal — moon circle + thin lines ===== */
+  .moon {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, rgba(245,241,232,0.14), rgba(184,147,90,0.05) 70%, transparent 72%);
+    pointer-events: none; z-index: 0;
+  }
+  .kanji-mark {
+    position: absolute; font-family: "Zen Old Mincho", serif; font-weight: 700;
+    color: rgba(245,241,232,0.035); pointer-events: none; z-index: 0; line-height: 1;
+  }
+  .hairline { width: 100%; height: 1px; background: rgba(245,241,232,0.12); }
+  .on-light .hairline { background: rgba(23,20,15,0.1); }
+
+  /* ===== Header ===== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(23,20,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  header.scrolled { border-color: rgba(245,241,232,0.1); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: "Zen Old Mincho", serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.05em; }
+  .logo svg { width: 30px; height: 30px; }
+  .nav .btn { padding: 11px 24px; font-size: 12.5px; }
+
+  /* ===== Hero (very sparse) ===== */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 84px; text-align: center; gap: 40px; }
+  .hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .hero-label {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--accent);
+    margin-bottom: 28px; opacity: 0; animation: heroFadeIn 0.8s ease-out 0.1s both;
+  }
+  .hero-seal {
+    width: 56px; height: 56px; margin: 0 auto 26px; border-radius: 50%;
+    border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center;
+    font-family: "Zen Old Mincho", serif; font-size: 22px; color: var(--accent);
+    opacity: 0; animation: heroFadeIn 0.9s ease-out 0.25s both;
+  }
+  .hero-title {
+    font-size: clamp(24px, 2.6vw, 32px); line-height: 1.7; margin-bottom: 30px; color: var(--text);
+    opacity: 0; animation: heroFadeIn 0.8s ease-out 0.45s both;
+  }
+  .hero-sub {
+    font-size: 15.5px; color: var(--text-light);
+    max-width: 380px; margin: 0 auto 44px; line-height: 2;
+    opacity: 0; animation: heroFadeIn 0.8s ease-out 0.6s both;
+  }
+  .hero-cta-wrap { opacity: 0; animation: heroFadeIn 0.8s ease-out 0.75s both; }
+  .hero-trust { display: flex; gap: 40px; justify-content: center; margin-top: 44px; flex-wrap: wrap; }
+  .hero-trust-item { font-size: 12.5px; color: var(--text-light); letter-spacing: 0.05em; }
+  .hero-trust-item strong { display: block; font-family: "Zen Old Mincho", serif; font-size: 22px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+
+  .hero-scene {
+    width: 100%; max-width: 320px; margin: 0 auto; position: relative; z-index: 1;
+    opacity: 0; animation: heroFadeIn 1s ease-out 0.85s both;
+  }
+  .hero-scene svg { width: 100%; height: auto; }
+
+  @keyframes heroFadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== Pain list (spare, line-divided) ===== */
+  .pain-list { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .pain-item { display: flex; align-items: baseline; gap: 30px; padding: 30px 0; border-bottom: 1px solid rgba(245,241,232,0.1); }
+  .pain-item:last-child { border-bottom: none; }
+  .pain-mark { font-family: "Zen Old Mincho", serif; font-size: 15px; color: var(--accent); flex-shrink: 0; width: 26px; }
+  .pain-item h3 { font-family: "Noto Sans JP"; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .pain-item p { font-size: 14px; color: var(--text-light); }
+
+  /* ===== Features (spare list) ===== */
+  .feat-list { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+  .feat-item { display: grid; grid-template-columns: 90px 1fr; gap: 30px; padding: 34px 0; border-bottom: 1px solid rgba(245,241,232,0.1); align-items: baseline; }
+  .feat-item:last-child { border-bottom: none; }
+  .feat-num { font-family: "Zen Old Mincho", serif; font-size: 26px; color: var(--accent); }
+  .feat-item h3 { font-size: 19px; margin-bottom: 10px; }
+  .feat-item p { font-size: 14.5px; color: var(--text-light); }
+
+  /* ===== Rooms (story cards) ===== */
+  .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; position: relative; z-index: 1; }
+  .room-card { text-align: center; }
+  .room-visual {
+    height: 220px; margin-bottom: 28px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .room-visual::before { content: ''; position: absolute; inset: 0; border: 1px solid rgba(245,241,232,0.15); }
+  .room-visual.r1 { background: linear-gradient(160deg, #2b3a3a, #17140f); }
+  .room-visual.r2 { background: linear-gradient(160deg, #35302a, #17140f); }
+  .room-visual.r3 { background: linear-gradient(160deg, #24301f, #17140f); }
+  .room-visual svg { width: 36px; height: 36px; color: var(--accent); opacity: 0.85; }
+  .room-jp { font-size: 12px; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 12px; }
+  .room-card h3 { font-size: 22px; margin-bottom: 12px; }
+  .room-card p { font-size: 14px; color: var(--text-light); }
+
+  /* ===== Stats ===== */
+  .stat-row { display: flex; justify-content: center; gap: 90px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: "Zen Old Mincho", serif; font-size: clamp(36px, 4vw, 54px); color: var(--accent); }
+  .stat-label { font-size: 12.5px; color: var(--text-light); margin-top: 10px; letter-spacing: 0.05em; }
+
+  /* ===== Testimonials ===== */
+  .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; z-index: 1; }
+  .voice-item { padding: 0 34px; text-align: center; }
+  .voice-item + .voice-item { border-left: 1px solid rgba(23,20,15,0.1); }
+  .voice-item:first-child { padding-left: 0; }
+  .voice-item:last-child { padding-right: 0; }
+  .voice-mark { font-family: "Zen Old Mincho", serif; font-size: 40px; color: var(--accent); margin-bottom: 12px; }
+  .voice-item p { font-size: 14px; margin-bottom: 22px; line-height: 1.9; }
+  .voice-person strong { display: block; font-size: 13.5px; }
+  .voice-person span { font-size: 12px; color: var(--on-light-soft); }
+
+  /* ===== Plans ===== */
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: stretch; position: relative; z-index: 1; }
+  .plan-card { border: 1px solid rgba(245,241,232,0.15); padding: 42px 34px; display: flex; flex-direction: column; text-align: center; }
+  .plan-card.featured { border-color: var(--accent); }
+  .plan-tag { font-size: 11px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px; }
+  .plan-card h3 { font-size: 20px; margin-bottom: 8px; }
+  .plan-price { font-family: "Zen Old Mincho", serif; font-size: 26px; color: var(--accent); margin-bottom: 26px; }
+  .plan-price span { font-size: 12px; color: var(--text-light); font-family: "Noto Sans JP"; }
+  .plan-feats { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; flex-grow: 1; text-align: left; }
+  .plan-feats li { font-size: 13.5px; color: var(--text-light); padding-left: 18px; position: relative; }
+  .plan-feats li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+  .plan-card .btn { justify-content: center; width: 100%; }
+
+  /* ===== Final CTA ===== */
+  .final-cta { text-align: center; position: relative; z-index: 1; }
+  .final-cta h2 { font-size: clamp(26px, 3.6vw, 42px); margin-bottom: 20px; }
+  .final-cta p { color: var(--text-light); font-size: 15px; margin-bottom: 44px; }
+
+  /* ===== FAQ ===== */
+  .faq-list { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+  .faq-item { border-bottom: 1px solid rgba(245,241,232,0.1); padding: 26px 0; }
+  .faq-item summary { cursor: pointer; font-size: 15px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; list-style: none; gap: 20px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-icon { width: 20px; height: 20px; flex-shrink: 0; border: 1px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; font-size: 12px; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-item p { margin-top: 14px; color: var(--text-light); font-size: 13.5px; max-width: 600px; }
+
+  /* ===== Footer ===== */
+  footer { padding: 60px 0 34px; }
+  .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 34px; margin-bottom: 26px; border-bottom: 1px solid rgba(245,241,232,0.1); }
+  .footer-links { display: flex; gap: 30px; font-size: 13px; color: var(--text-light); }
+  .footer-bottom { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-light); flex-wrap: wrap; gap: 10px; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    section { padding: 70px 0; }
+    .hero { padding-top: 84px; }
+
+    h1 { font-size: clamp(26px, 8vw, 36px) !important; }
+    h2 { font-size: clamp(22px, 6.5vw, 28px) !important; }
+    h3 { font-size: 17px !important; }
+
+    .hero-trust { gap: 26px; }
+    .hero-scene { max-width: 100%; }
+    .hero { gap: 28px; }
+
+    .feat-item { grid-template-columns: 1fr; gap: 10px; }
+    .room-grid, .voice-grid, .plan-grid { grid-template-columns: 1fr !important; }
+    .voice-item { padding: 0 !important; margin-bottom: 32px; border-left: none !important; border-top: 1px solid rgba(23,20,15,0.1); padding-top: 28px !important; }
+    .voice-item:first-child { border-top: none; padding-top: 0 !important; }
+    .stat-row { gap: 40px; }
+
+    .btn { width: 100%; justify-content: center; min-height: 48px; }
+    .cta-group { flex-direction: column; }
+    .cta-group .btn { width: 100%; }
+    .nav .btn { width: auto; padding: 9px 16px; }
+
+    .footer-top { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .footer-bottom { flex-direction: column; }
+
+    img { max-width: 100%; height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="19" fill="none" stroke="var(--accent)" stroke-width="1"/><text x="20" y="27" text-anchor="middle" fill="var(--accent)" font-size="18" font-family="Zen Old Mincho, serif">凪</text></svg>
+      凪 NAGI
+    </div>
+    <a href="#plans" class="btn btn-outline">空室を確認する</a>
+  </div>
+</header>
+
+<!-- ===== Hero(極めて疎) ===== -->
+<section class="hero" id="hero">
+  <div class="moon" style="width:420px; height:420px; top:8%; right:-8%;"></div>
+  <div class="kanji-mark" style="font-size:420px; bottom:-140px; left:-80px;">凪</div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-label">NAGI ONSEN RYOKAN</div>
+      <div class="hero-seal">凪</div>
+      <h1 class="hero-title">何もしない、を贅沢に。</h1>
+      <p class="hero-sub">静けさだけが満ちる、全室露天風呂の宿。</p>
+      <div class="hero-cta-wrap">
+        <div class="cta-group">
+          <a href="#plans" class="btn btn-primary">
+            空室を確認する
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#rooms" class="btn btn-outline">宿を知る</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item"><strong>12</strong>室のみ</div>
+          <div class="hero-trust-item"><strong>全室</strong>専用露天風呂</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scene">
+      <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="150" r="128" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="200" cy="150" r="112" fill="rgba(184,147,90,0.06)"/>
+        <!-- 温泉マーク(onsen pictogram), bold and unmistakable -->
+        <g fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round">
+          <path d="M140 176 Q200 148 260 176" stroke-width="8"/>
+          <path d="M155 132 C147 116 158 106 152 88 C160 100 172 108 166 128 C163 136 158 136 155 132Z" fill="var(--accent)" stroke="none"/>
+          <path d="M200 122 C192 106 203 96 197 78 C205 90 217 98 211 118 C208 126 203 126 200 122Z" fill="var(--accent)" stroke="none"/>
+          <path d="M245 132 C237 116 248 106 242 88 C250 100 262 108 256 128 C253 136 248 136 245 132Z" fill="var(--accent)" stroke="none"/>
+        </g>
+        <text x="200" y="230" text-anchor="middle" fill="var(--text)" font-family="Zen Old Mincho, serif" font-size="20" letter-spacing="0.2em">温泉旅館</text>
+        <text x="200" y="256" text-anchor="middle" fill="var(--text-light)" font-family="Noto Sans JP, sans-serif" font-size="12" letter-spacing="0.15em">ONSEN RYOKAN</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02: 課題提起 ===== -->
+<section id="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="en-label">PROBLEM</span>
+      <div class="title-line"></div>
+      <h2>こんな想い、ありませんか</h2>
+    </div>
+    <div class="pain-list">
+      <div class="pain-item">
+        <div class="pain-mark">一</div>
+        <div>
+          <h3>日常に追われ、心から休めていない</h3>
+          <p>予定に追われる毎日で、本当の意味で「休む」ことを忘れていませんか。</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-mark">二</div>
+        <div>
+          <h3>観光地の喧騒に、少し疲れてしまった</h3>
+          <p>人混みや慌ただしさから離れ、静かな時間に身を置きたい。</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-mark">三</div>
+        <div>
+          <h3>特別な記念日にふさわしい宿が見つからない</h3>
+          <p>大切な日だからこそ、妥協のない一夜を過ごしたい。</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-mark">四</div>
+        <div>
+          <h3>大浴場で、人目を気にせず湯に浸りたい</h3>
+          <p>誰にも気兼ねなく、心ゆくまで湯を楽しみたい。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03: こだわり(on-light) ===== -->
+<section class="on-light" id="features">
+  <div class="hairline" style="position:absolute; top:0; left:0;"></div>
+  <div class="container">
+    <div class="section-head">
+      <span class="en-label">PHILOSOPHY</span>
+      <div class="title-line"></div>
+      <h2>凪のこだわり</h2>
+    </div>
+    <div class="feat-list">
+      <div class="feat-item">
+        <div class="feat-num">壱</div>
+        <div><h3>全室に専用露天風呂</h3><p>誰にも邪魔されない、ふたりだけの湯浴みの時間を。</p></div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-num">弐</div>
+        <div><h3>地元食材を活かした会席料理</h3><p>その季節にしか出会えない味を、そのまま器に映して。</p></div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-num">参</div>
+        <div><h3>客室数を絞ったおもてなし</h3><p>全12室だからこそできる、一人ひとりへの行き届いた気配り。</p></div>
+      </div>
+      <div class="feat-item">
+        <div class="feat-num">四</div>
+        <div><h3>四季を感じる庭園</h3><p>移ろう景色もまた、もてなしのひとつと考えています。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04: 客室紹介 ===== -->
+<section id="rooms">
+  <div class="kanji-mark" style="font-size:360px; top:-100px; right:-60px;">室</div>
+  <div class="container">
+    <div class="section-head">
+      <span class="en-label">ROOMS</span>
+      <div class="title-line"></div>
+      <h2>三つの部屋、三つの物語</h2>
+    </div>
+    <div class="room-grid">
+      <div class="room-card">
+        <div class="room-visual r1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-4 4-6 5-6s2 3 3 3 2-5 4-5 3 4 5 4 2-2 3-2"/><path d="M2 18c2-3 4-4 5-4s2 2 3 2 2-4 4-4 3 3 5 3 2-1 3-1"/></svg></div>
+        <div class="room-jp">MIZUOTO</div>
+        <h3>水音の間</h3>
+        <p>川のせせらぎを聞きながら、ゆるやかに時間が流れる一室。</p>
+      </div>
+      <div class="room-card">
+        <div class="room-visual r2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></div>
+        <div class="room-jp">TSUKIMI</div>
+        <h3>月見の間</h3>
+        <p>夜空に浮かぶ月を、露天風呂から静かに望む特別な一室。</p>
+      </div>
+      <div class="room-card">
+        <div class="room-visual r3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 14h5v8h6v-8h5z"/></svg></div>
+        <div class="room-jp">MORI</div>
+        <h3>杜の間</h3>
+        <p>木々に囲まれ、鳥の声だけが聞こえる、深い静けさの一室。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05: 数字で見る凪 ===== -->
+<section id="stats">
+  <div class="container">
+    <div class="section-head">
+      <span class="en-label">NUMBERS</span>
+      <div class="title-line"></div>
+      <h2>数字で見る、凪</h2>
+    </div>
+    <div class="stat-row">
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">客室数(全室)</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">お客様満足度</div></div>
+      <div class="stat-item"><div class="stat-num">45</div><div class="stat-label">創業からの年数</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06: お客様の声(on-light) ===== -->
+<section class="on-light" id="voice">
+  <div class="hairline" style="position:absolute; top:0; left:0;"></div>
+  <div class="container">
+    <div class="section-head">
+      <span class="en-label">VOICE</span>
+      <div class="title-line"></div>
+      <h2>お客様の声</h2>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-item">
+        <div class="voice-mark">"</div>
+        <p>結婚記念日に利用しました。露天風呂から見える庭園の緑が忘れられません。何もせず、ただ静かに過ごせた贅沢な時間でした。</p>
+        <div class="voice-person"><strong>ご夫婦</strong><span>記念日利用</span></div>
+      </div>
+      <div class="voice-item">
+        <div class="voice-mark">"</div>
+        <p>一人旅で伺いました。誰にも気を遣わず、自分のペースで過ごせる時間がとても心地よかったです。また訪れたいと思います。</p>
+        <div class="voice-person"><strong>女性・30代</strong><span>お一人様利用</span></div>
+      </div>
+      <div class="voice-item">
+        <div class="voice-mark">"</div>
+        <p>家族旅行で「杜の間」に宿泊。子供にも丁寧に接していただき、料理も大満足でした。静かで、それでいて温かいおもてなしでした。</p>
+        <div class="voice-person"><strong>ご家族</strong><span>杜の間 利用</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07: 宿泊プラン ===== -->
+<section id="plans">
+  <div class="container">
+    <div class="section-head">
+      <span class="en-label">PLAN</span>
+      <div class="title-line"></div>
+      <h2>宿泊プラン</h2>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <h3>スタンダード会席プラン</h3>
+        <div class="plan-price">¥45,000<span>/1名(税込)</span></div>
+        <ul class="plan-feats">
+          <li>一泊二食付き(季節の会席料理)</li>
+          <li>専用露天風呂付き客室</li>
+          <li>チェックイン15時/アウト11時</li>
+          <li>ウェルカムドリンク付き</li>
+          <li>大浴場利用可能</li>
+        </ul>
+        <a href="mailto:gdr.ryota338@gmail.com?subject=凪%20スタンダード会席プランについて" class="btn btn-outline">空室を確認する</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-tag">人気</div>
+        <h3>記念日特別プラン</h3>
+        <div class="plan-price">¥68,000<span>/1名(税込)</span></div>
+        <ul class="plan-feats">
+          <li>スタンダードの内容すべて</li>
+          <li>お部屋に特別なしつらえ</li>
+          <li>記念写真の撮影サービス</li>
+          <li>スパークリングワイン付き</li>
+          <li>レイトチェックアウト(13時)</li>
+        </ul>
+        <a href="mailto:gdr.ryota338@gmail.com?subject=凪%20記念日特別プランについて" class="btn btn-primary">空室を確認する</a>
+      </div>
+      <div class="plan-card">
+        <h3>連泊ゆったりプラン</h3>
+        <div class="plan-price">¥39,000<span>/1名/泊(税込)</span></div>
+        <ul class="plan-feats">
+          <li>2泊以上でお得な価格</li>
+          <li>2日目は食事内容が変わる会席</li>
+          <li>専用露天風呂付き客室</li>
+          <li>館内着・浴衣貸出</li>
+          <li>大浴場利用可能</li>
+        </ul>
+        <a href="mailto:gdr.ryota338@gmail.com?subject=凪%20連泊ゆったりプランについて" class="btn btn-outline">空室を確認する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08: 最終CTA + FAQ ===== -->
+<section id="cta">
+  <div class="moon" style="width:360px; height:360px; top:-100px; left:-100px;"></div>
+  <div class="container">
+    <div class="final-cta">
+      <span class="en-label">RESERVATION</span>
+      <div class="title-line"></div>
+      <h2>静けさに、ひたる。</h2>
+      <p>大切な時間を、凪でお過ごしください。</p>
+      <div class="cta-group">
+        <a href="mailto:gdr.ryota338@gmail.com?subject=凪の空室確認" class="btn btn-primary">
+          空室を確認する
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#rooms" class="btn btn-outline">お部屋を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="en-label">FAQ</span>
+      <div class="title-line"></div>
+      <h2>よくあるご質問</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>チェックイン・チェックアウトの時間は?<span class="faq-icon">+</span></summary>
+        <p>チェックインは15時から、チェックアウトは11時です。記念日特別プランはレイトチェックアウト(13時)が可能です。</p>
+      </details>
+      <details class="faq-item">
+        <summary>食物アレルギーへの対応は可能ですか?<span class="faq-icon">+</span></summary>
+        <p>事前にご連絡いただければ、可能な範囲で個別に対応いたします。ご予約時にお申し付けください。</p>
+      </details>
+      <details class="faq-item">
+        <summary>最寄り駅からの送迎はありますか?<span class="faq-icon">+</span></summary>
+        <p>最寄り駅より送迎車をご用意しております。ご到着時間をお知らせください。</p>
+      </details>
+      <details class="faq-item">
+        <summary>キャンセルポリシーを教えてください<span class="faq-icon">+</span></summary>
+        <p>宿泊日の7日前まで無料、以降は日数に応じたキャンセル料が発生いたします。詳細はご予約時にご案内します。</p>
+      </details>
+      <details class="faq-item">
+        <summary>子供や幼児も宿泊できますか?<span class="faq-icon">+</span></summary>
+        <p>はい、ご宿泊いただけます。静かな環境を大切にしている宿のため、事前にご相談いただけますと幸いです。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="logo">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="19" fill="none" stroke="var(--accent)" stroke-width="1"/><text x="20" y="27" text-anchor="middle" fill="var(--accent)" font-size="18" font-family="Zen Old Mincho, serif">凪</text></svg>
+        凪 NAGI
+      </div>
+      <div class="footer-links">
+        <a href="#rooms">客室</a>
+        <a href="#plans">プラン</a>
+        <a href="#faq">よくある質問</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 凪 NAGI. All rights reserved.</span>
+      <span>本サイトはポートフォリオ制作用のサンプルLPです。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+</script>
+</body>
+</html>
