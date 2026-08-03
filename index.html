@@ -101,7 +101,13 @@
   .nav .btn { padding: 11px 24px; font-size: 12.5px; }
 
   /* ===== Hero (very sparse) ===== */
-  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 84px; text-align: center; gap: 40px; }
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding-top: 84px; text-align: center; gap: 40px;
+    background: var(--bg) center/cover;
+    background-image: linear-gradient(180deg, rgba(23,20,15,0.72), rgba(23,20,15,0.82)), url('https://images.unsplash.com/photo-1759467760274-e638f5c06207?w=1600&auto=format&fit=crop&q=80');
+    background-size: cover; background-position: center;
+  }
   .hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
   .hero-label {
     font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--accent);
@@ -157,12 +163,17 @@
   .room-visual {
     height: 220px; margin-bottom: 28px; position: relative;
     display: flex; align-items: center; justify-content: center;
+    background-size: cover; background-position: center;
   }
-  .room-visual::before { content: ''; position: absolute; inset: 0; border: 1px solid rgba(245,241,232,0.15); }
-  .room-visual.r1 { background: linear-gradient(160deg, #2b3a3a, #17140f); }
-  .room-visual.r2 { background: linear-gradient(160deg, #35302a, #17140f); }
-  .room-visual.r3 { background: linear-gradient(160deg, #24301f, #17140f); }
-  .room-visual svg { width: 36px; height: 36px; color: var(--accent); opacity: 0.85; }
+  .room-visual::before { content: ''; position: absolute; inset: 0; border: 1px solid rgba(245,241,232,0.15); z-index: 1; }
+  .room-visual::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(23,20,15,0.35), rgba(23,20,15,0.75));
+  }
+  .room-visual.r1 { background-color: #2b3a3a; background-image: url('https://images.unsplash.com/photo-1555345363-8fb38346ba53?w=500&auto=format&fit=crop&q=80'); }
+  .room-visual.r2 { background-color: #35302a; background-image: url('https://images.unsplash.com/photo-1511553677255-ba939e5537e0?w=500&auto=format&fit=crop&q=80'); }
+  .room-visual.r3 { background-color: #24301f; background-image: url('https://images.unsplash.com/photo-1512747646639-ed824d861e0d?w=500&auto=format&fit=crop&q=80'); }
+  .room-visual svg { position: relative; z-index: 2; width: 36px; height: 36px; color: var(--accent); opacity: 0.95; }
   .room-jp { font-size: 12px; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 12px; }
   .room-card h3 { font-size: 22px; margin-bottom: 12px; }
   .room-card p { font-size: 14px; color: var(--text-light); }
@@ -185,6 +196,11 @@
   .voice-person span { font-size: 12px; color: var(--on-light-soft); }
 
   /* ===== Plans ===== */
+  #plans {
+    background: var(--bg) center/cover;
+    background-image: linear-gradient(180deg, rgba(23,20,15,0.6), rgba(23,20,15,0.72)), url('https://images.unsplash.com/photo-1753552502151-93914d36ecf2?w=1600&auto=format&fit=crop&q=80');
+    background-size: cover; background-position: center;
+  }
   .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: stretch; position: relative; z-index: 1; }
   .plan-card { border: 1px solid rgba(245,241,232,0.15); padding: 42px 34px; display: flex; flex-direction: column; text-align: center; }
   .plan-card.featured { border-color: var(--accent); }
